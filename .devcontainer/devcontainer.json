@@ -1,0 +1,7 @@
+{
+  "name": "Elixir Phoenix",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "forwardPorts": [4000]
+}
