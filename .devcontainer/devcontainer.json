@@ -1,0 +1,20 @@
+{
+  "name": "Elixir Phoenix",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/rabdulwahhab/devcontainer-features/erlang-asdf:1": {
+      "version": "27.3.4.12",
+      "kerlConfigureOptions": "--without-javac --without-odbc --without-wx"
+    },
+    "ghcr.io/rabdulwahhab/devcontainer-features/elixir-asdf:1": {
+      "version": "1.18.4-otp-27"
+    }
+  },
+  "containerEnv": {
+    "ASDF_ERLANG_VERSION": "27.3.4.12",
+    "ASDF_ELIXIR_VERSION": "1.18.4-otp-27"
+  },
+  "forwardPorts": [4000]
+}
