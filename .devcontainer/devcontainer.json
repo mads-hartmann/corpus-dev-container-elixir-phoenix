@@ -1,0 +1,13 @@
+{
+  "name": "Elixir Phoenix",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "forwardPorts": [4000],
+  "portsAttributes": {
+    "4000": {
+      "label": "Phoenix server",
+      "onAutoForward": "notify"
+    }
+  }
+}

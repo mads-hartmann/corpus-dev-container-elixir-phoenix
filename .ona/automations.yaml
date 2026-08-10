@@ -1,0 +1,36 @@
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    description: Install Hex, Rebar, and the project's Mix dependencies.
+    command: |
+      mix local.hex --force
+      mix local.rebar --force
+      mix deps.get
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  compile:
+    name: Compile
+    description: Compile the Phoenix application.
+    command: mix compile
+    triggeredBy:
+      - manual
+    dependsOn:
+      - install-dependencies
+
+services:
+  phoenix-server:
+    name: Phoenix server
+    description: Run the Phoenix development server on port 4000.
+    commands:
+      start: |
+        mix phx.server &
+        server_pid=$!
+        ona environment port open 4000 --dont-wait --admission creator_only --name "Phoenix server"
+        wait "$server_pid"
+      ready: curl -fsS http://localhost:4000/healthz
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
