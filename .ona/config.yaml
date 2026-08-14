@@ -1,0 +1,30 @@
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    command: |
+      mix local.hex --force
+      mix local.rebar --force
+      mix deps.get
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+  compile:
+    name: Compile
+    command: mix compile
+    dependsOn:
+      - install-dependencies
+    triggeredBy:
+      - manual
+
+services:
+  phoenix-server:
+    name: Phoenix server
+    commands:
+      start: |
+        ona environment port open 4000 --admission creator_only --name "Phoenix server"
+        mix phx.server
+      ready: curl -fsS http://localhost:4000/healthz
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
