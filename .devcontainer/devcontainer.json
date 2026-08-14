@@ -1,0 +1,7 @@
+{
+  "name": "Elixir Phoenix",
+  "build": {
+    "context": "..",
+    "dockerfile": "Dockerfile"
+  }
+}
